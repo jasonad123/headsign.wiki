@@ -342,7 +342,7 @@ UNATTENDED_HEADER_COLOR="#FF5733"
 UNATTENDED_COLUMNS=auto
 
 # Show QR code with Transit deeplink - riders can scan the QR code to open the Transit app at the location
-UNATTENDED_SHOW_QR_CODE=auto
+UNATTENDED_SHOW_QR_CODE=true
 
 ```
 
