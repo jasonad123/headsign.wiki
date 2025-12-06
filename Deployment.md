@@ -344,6 +344,9 @@ UNATTENDED_COLUMNS=auto
 # Show QR code with Transit deeplink - riders can scan the QR code to open the Transit app at the location
 UNATTENDED_SHOW_QR_CODE=true
 
+# Maximum distance in meters to search for nearby routes: 250, 500, 750, 1000, 1250, 1500 (defaults to 500 if not set)
+UNATTENDED_MAX_DISTANCE=500
+
 ```
 
 ### Example: Railway with Unattended Setup
