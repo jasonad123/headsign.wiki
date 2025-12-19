@@ -69,7 +69,7 @@ Transit-TV works with any Docker-compatible PaaS platform. Currently it has only
    PORT=8080
    NODE_ENV=production
    ```
-5. **Optional: Configure unattended setup** (see Unattended Setup section below)
+5. **Optional: Configure [[unattended setup|Unattended-Setup]]** 
 6. **Deploy** and access your instance
 
 #### Platform-Specific Guides
@@ -233,7 +233,7 @@ For SSL/TLS and custom domains, use a reverse proxy like Nginx or Caddy:
 
 **Caddy** (easiest, automatic HTTPS):
 ```
-transit.youragency.com {
+transit-tv.youragency.com {
     reverse_proxy localhost:8080
 }
 ```
@@ -242,7 +242,7 @@ transit.youragency.com {
 ```nginx
 server {
     listen 80;
-    server_name transit.youragency.com;
+    server_name transit-tv.youragency.com;
     
     location / {
         proxy_pass http://localhost:8080;
@@ -264,14 +264,14 @@ Follow the instructions on [Cloudflare's website](https://developers.cloudflare.
 
 **Tailscale (internally or with Funnels)**
 
-Similarly, next-gen VPN agent Tailscale offers two ways to serve Transit TV: either peer-to-peer, internally (like in any VPN) or with [Tailscale Funnels](https://tailscale.com/kb/1223/funnel) for exposing resources publicly without opening ports or using traditional reverse proxies.
+Similarly, Tailscale offers two ways to serve Transit TV: either peer-to-peer, internally (like in any VPN) or with [Tailscale Funnels](https://tailscale.com/kb/1223/funnel) for exposing resources publicly without opening ports or using traditional reverse proxies.
 
 ### Option 4: Direct Node.js Deployment (Development Only)
 
 > [!CAUTION] 
 > This method is **not recommended** for production deployments. Use Docker or a PaaS platform instead.
 
-**Only use this if**: You're actively developing Transit-TV or need to make custom modifications.
+**Only use this if**: You're actively developing Transit TV or need to make custom modifications.
 
 #### Steps
 
@@ -287,7 +287,7 @@ Similarly, next-gen VPN agent Tailscale offers two ways to serve Transit TV: eit
 2. **Clone and setup**:
    ```bash
    git clone https://github.com/jasonad123/Transit-TV.git
-   cd Transit-TV
+   cd transit-tv
    
    # Install dependencies
    pnpm install
@@ -313,69 +313,9 @@ Similarly, next-gen VPN agent Tailscale offers two ways to serve Transit TV: eit
 
 ## Unattended Setup
 
-Transit-TV supports automatic configuration on first launch, ideal for deploying multiple instances or kiosk-style deployments.
+Transit TV supports automatic configuration on first launch, ideal for deploying multiple instances or kiosk-style deployments.
 
-### Configuration Variables
-
-Add these to your environment configuration:
-
-```bash
-# Enable unattended setup
-UNATTENDED_SETUP=true
-
-# Location (latitude,longitude)
-UNATTENDED_LOCATION=40.7240,-74.0002
-
-# Display title
-UNATTENDED_TITLE=Transit Display
-
-# Time format: "HH:mm" (24-hour) or "hh:mm A" (12-hour)
-UNATTENDED_TIME_FORMAT=HH:mm
-
-# Theme: light, dark, or auto
-UNATTENDED_THEME=auto
-
-# Header background color (hex code)
-UNATTENDED_HEADER_COLOR="#FF5733"
-
-# Number of columns: auto, 1, 2, 3, 4, 5
-UNATTENDED_COLUMNS=auto
-
-# Show QR code with Transit deeplink - riders can scan the QR code to open the Transit app at the location
-UNATTENDED_SHOW_QR_CODE=true
-
-# Maximum distance in meters to search for nearby routes: 250, 500, 750, 1000, 1250, 1500 (defaults to 500 if not set)
-UNATTENDED_MAX_DISTANCE=500
-
-```
-
-### Example: Railway with Unattended Setup
-
-In Railway's environment variables:
-```
-UNATTENDED_SETUP=true
-UNATTENDED_LOCATION=40.7589,-73.9851
-UNATTENDED_TITLE=Grand Central Transit
-UNATTENDED_TIME_FORMAT=hh:mm A
-UNATTENDED_THEME=dark
-```
-
-### Example: Docker Compose with Unattended Setup
-
-```yaml
-services:
-  transit-tv:
-    image: ghcr.io/jasonad123/transit-tv:latest
-    environment:
-      - TRANSIT_API_KEY=${TRANSIT_API_KEY}
-      - SESSION_SECRET=${SESSION_SECRET}
-      - UNATTENDED_SETUP=true
-      - UNATTENDED_LOCATION=40.7589,-73.9851
-      - UNATTENDED_TITLE=Grand Central Transit
-      - UNATTENDED_TIME_FORMAT=hh:mm A
-      - UNATTENDED_THEME=dark
-      - UNATTENDED_HEADER_COLOR=#1E3A8A
-```
+See the documentation entry for [[Unattended Setup|Unattended-Setup]] for more information on available variables.
 
 ## Updating Your Deployment
 
@@ -384,6 +324,12 @@ Updates are automatic when new versions are tagged, or you can manually redeploy
 
 ### PaaS Platforms
 Most platforms support automatic updates or can be configured to pull the latest image on a schedule.
+
+### Docker Compose
+```bash
+docker compose pull
+docker compose up -d
+```
 
 ### Docker (Manual)
 ```bash
@@ -398,12 +344,6 @@ docker rm transit-tv
 docker run -d --name transit-tv --restart unless-stopped -p 8080:8080 --env-file .env ghcr.io/jasonad123/transit-tv:latest
 ```
 
-### Docker Compose
-```bash
-docker compose pull
-docker compose up -d
-```
-
 ## Monitoring and Maintenance
 
 ### Health Checks
@@ -411,8 +351,11 @@ docker compose up -d
 Transit-TV exposes a health check endpoint at `/health` that returns:
 ```json
 {
-  "status": "ok",
-  "timestamp": "2025-12-03T20:15:30.000Z"
+	"status": "healthy",
+	"timestamp": "2025-12-18T16:00:00.000Z",
+	"version": "1.3.0",
+	"uptime": 3600,
+	"environment": "production"
 }
 ```
 
@@ -422,7 +365,7 @@ Use this for monitoring:
 
 ### Logs
 
-**Docker**:
+**Docker (including Docker Compose)**:
 ```bash
 # View logs
 docker logs transit-tv
@@ -439,7 +382,7 @@ docker logs --tail 100 transit-tv
 docker compose logs -f
 ```
 
-### Resource Requirements
+### Resource requirements
 
 **Minimum**:
 - 512 MB RAM
