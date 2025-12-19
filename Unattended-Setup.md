@@ -99,6 +99,7 @@ Options available are:
 - 1, 2, 3, 4, 5
 
 The default is **auto** if not set.
+
 ### UNATTENDED_THEME
 Theme for background. This will also adjust the shade of green used in the header if the header colour isn't adjusted manually.
 
@@ -133,15 +134,18 @@ services:
 ```
 
 ### UNATTENDED_SHOW_QR_CODE
-Show a QR code that opens a Transit "deeplink". This deeplink is in the format of transitapp.com/deep-links?url=transit://routes?q=${latitude},${longitude}. If riders don't have Transit, it will prompt them to download Transit from their smartphone platform's app store. If they do have Transit, it will open Transit at the location.
+Show a QR code that opens a Transit "deeplink". 
+
+This deeplink is in the format of `transitapp.com/deep-links?url=transit://routes?q=${latitude},${longitude}`. If riders don't have Transit installed, it will prompt them to download Transit from their smartphone platform's app store. If they do have Transit installed, it will open Transit at the set coordinates.
 
 Options available are *true* or *false*.
 
-The default is **false** if not set.
+The default is **false** if not set, which disables the QR code.
+
 ### UNATTENDED_GROUP_ITINERARIES (v1.3.0 or greater)
 Group departures/destinations that serve the same parent station on a single card. 
 
-Options available are *true* or *false*.
+Options available are *true* or *false*, which leaves departures ungrouped.
 
 The default is **false** if not set.
 ### UNATTENDED_FILTER_TERMINUS (v1.3.0 or greater)
@@ -149,4 +153,4 @@ When located at or near a terminus station,  filter out redundant destination en
 
 Options available are *true* or *false*.
 
-The default is **false** if not set.
+The default is **false** if not set, which leaves termini unfiltered.
