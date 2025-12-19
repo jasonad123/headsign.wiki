@@ -1,4 +1,4 @@
-Transit-TV is a web application that can be deployed in various ways to suit different organizational needs and technical capabilities. This guide walks through the available deployment options, from simplest to most complex.
+Transit TV is a web application that can be deployed in various ways to suit different organizational needs and technical capabilities. This guide walks through the available deployment options, from simplest to most complex.
 
 ## Prerequisites
 
