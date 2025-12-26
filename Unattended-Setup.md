@@ -3,7 +3,8 @@ Transit TV includes a feature called Unattended Setup. Unattended Setup allows y
 
 To enable Unattended Setup, you'll need to set the `UNATTENDED_SETUP` environment variable to `true`, then set the various Unattended Setup options.
 ### Cloud platforms (Railway, Render, Fly.io)
-If you deploy Transit TV in using Railway or another cloud platform, this should be available in the "Variables" settings for the Transit TV service. This is also where you'll set the options for 
+If you deploy Transit TV in using Railway or another cloud platform, this should be available in the "Variables" settings for the Transit TV service. This is also where you'll set the options for each Unattended Setup option.
+
 ### Docker deployment
 If you deploy Transit TV manually using Docker Compose, you can either set it in your Compose file as an environment variable like so:
 
@@ -154,3 +155,20 @@ When located at or near a terminus station,  filter out redundant destination en
 Options available are *true* or *false*.
 
 The default is **false** if not set, which leaves termini unfiltered.
+
+### UNATTENDED_SHOW_ROUTE_NAMES (v1.3.1 or greater)
+For certain lines/routes that only use an icon as their identifier, show a text-based route name next to the icon. This is similar to the "Show line colours" feature available in Transit under 'Accessibility'.
+
+Enabled (`UNATTENDED_SHOW_ROUTE_NAMES=true`)
+
+<img width="720" height="110" alt="show_route_names_enabled" src="https://github.com/user-attachments/assets/0438ac94-ae3c-48de-8a3b-02e19e20fbed" />
+
+
+Disabled (`UNATTENDED_SHOW_ROUTE_NAMES=false` or `UNATTENDED_SHOW_ROUTE_NAMES=`)
+
+<img width="720" height="110" alt="show_route_names_disabled" src="https://github.com/user-attachments/assets/716f81c9-3dd2-4b3c-94e5-a32c9a226da4" />
+
+
+Options available are *true* or *false*.
+
+The default is **false** if not set, which will not show the route name.
