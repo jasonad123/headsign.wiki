@@ -34,7 +34,7 @@ Railway provides a one-click deployment experience:
 2. Railway creates a new project for Transit-TV
 3. You'll configure your API key and settings
 4. Railway automatically deploys the *latest* Docker image
-5. Your Transit-TV instance is live
+5. Your Transit-TV instance is live behind a Caddy reverse proxy
 
 **Configuration**:
 - Custom domains can be added through Railway's dashboard
@@ -44,6 +44,7 @@ Railway provides a one-click deployment experience:
 **Costs**: Railway charges based on usage. Check [Railway's pricing](https://railway.com/pricing) for current rates.
 
 **Demo instance**: [see it in action](https://transit-tv-demo.up.railway.app/)
+**Beta demo instance**: [see it in action](https://transit-tv-beta.up.railway.app/)
 
 ### Option 2: Manual Cloud Platform Deployment
 
@@ -270,8 +271,7 @@ Similarly, Tailscale offers two ways to serve Transit TV: either peer-to-peer, i
 
 > [!CAUTION] 
 > This method is **not recommended** for production deployments. Use Docker or a PaaS platform instead.
-
-**Only use this if**: You're actively developing Transit TV or need to make custom modifications.
+> **Only use this if** you're actively developing Transit TV or need to make custom modifications.
 
 #### Steps
 
