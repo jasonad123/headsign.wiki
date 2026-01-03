@@ -124,6 +124,9 @@ app = "your-transit-tv"
 
 **Best for**: Organizations with existing infrastructure, on-premise requirements, or cost optimization
 
+> [!TIP]
+> Which image should I use? As of version 1.3.2, this project offers two types of Docker images - *standard* images built on Node.js 24 on Alpine Linux and *hardened* images built using Docker's new [hardened images](https://www.docker.com/products/hardened-images/) - also based on Node.js 24 and Alpine Linux. For most users the standard images should work just fine, but if your organization has stricter security requirements, consider using the *hardened* image.
+
 #### Prerequisites
 - Server/VM with Docker installed
 - SSH or console access to the server
@@ -178,9 +181,6 @@ app = "your-transit-tv"
      --env-file .env \
      ghcr.io/jasonad123/transit-tv:latest
    ```
-
-> [!TIP]
-> Which image should I use? As of version 1.3.2, this project offers two types of Docker images - *standard* images built on Node.js 24 on Alpine Linux and *hardened* images built using Docker's new [hardened images](https://www.docker.com/products/hardened-images/) - also based on Node.js 24 and Alpine Linux. For most users the standard images should work just fine, but if your organization has stricter security requirements, consider using the *hardened* image. 
 
 4. **Verify deployment**:
    ```bash
