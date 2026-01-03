@@ -29,6 +29,9 @@ Railway provides a one-click deployment experience:
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/kYRHes?referralCode=9qzudG&utm_medium=integration&utm_source=template&utm_campaign=generic)
 
+If you want to deploy the hardened image version:
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/7mScpc?referralCode=9qzudG&utm_medium=integration&utm_source=template&utm_campaign=generic)
+
 **What happens when you click**:
 1. You'll be guided through creating a Railway account (if needed)
 2. Railway creates a new project for Transit-TV
